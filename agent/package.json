@@ -1,0 +1,11 @@
+{
+  "name": "cut-agent",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test agent.test.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.58.10"
+  }
+}

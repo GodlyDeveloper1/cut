@@ -18,15 +18,16 @@ export default function Landing() {
 
   return (
     <>
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1>Get your cut the moment it sells.</h1>
-            <p className="lede">
-              Cut pays affiliate commissions on-chain, in the same transaction as the sale. The merchant, the affiliate, the buyer's
-              cashback and our fee all settle at once in tUSD8. No 60-day wait, no payout minimum, no PayPal.
-            </p>
-            <div className="row">
+      <section className="pitch">
+        <div className="wrap">
+          <div className="pitch-head">
+            <div>
+              <h1>Affiliates wait 60 days to be paid for a sale that took one second.</h1>
+              <p className="pitch-lede">
+                Cut pays the commission inside the sale itself. Merchant, affiliate, buyer cashback and fee settle in one tUSD8 transaction on Aevum, for creators and AI agents alike.
+              </p>
+            </div>
+            <div className="row pitch-cta">
               <a className="btn dark" href="#/try">
                 Try a live sale
               </a>
@@ -36,25 +37,64 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="receipt play" aria-label="Example sale receipt">
-            <div className="receipt-top">
-              <div>
-                <div style={{ fontWeight: 650 }}>Figma UI kit, team license</div>
-                <div className="faint small">Bought through @ada's link</div>
+          <div className="versus">
+            <div className="side before">
+              <div className="side-head">
+                <h2>How affiliate payouts work today</h2>
+                <span className="tag">The problem</span>
               </div>
-              <span className="tag paid">Settled</span>
+              <ol className="timeline">
+                <li>
+                  <b>Day 0</b>
+                  <span>Someone buys through a creator's link.</span>
+                </li>
+                <li>
+                  <b>Day 30</b>
+                  <span>The network approves the commission. The creator can't see why it takes a month.</span>
+                </li>
+                <li>
+                  <b>Day 60</b>
+                  <span>Paid, but only once the balance passes $50, and minus PayPal or wire fees.</span>
+                </li>
+                <li className="worst">
+                  <b>Never</b>
+                  <span>Creators in countries PayPal won't pay out to, and AI agents, who have no bank account at all.</span>
+                </li>
+              </ol>
             </div>
-            <div className="price">
-              50.00<small>tUSD8</small>
+
+            <div className="side after play">
+              <div className="side-head">
+                <h2>The same sale with Cut</h2>
+                <span className="tag lime">The solution</span>
+              </div>
+              <div className="receipt-mini">
+                <div className="spread">
+                  <span style={{ fontWeight: 650 }}>Figma UI kit, bought through @ada's link</span>
+                  <b className="mini-price">50.00 tUSD8</b>
+                </div>
+                <SplitBar parts={hero} />
+                <Ledger parts={hero} names={{ merchant: "Merchant", affiliate: "@ada, the affiliate", rebate: "Cashback to the buyer" }} />
+              </div>
+              <p className="after-note">
+                <b>One transaction, four payouts, second 0.</b> No minimum, no network in the middle, and the buyer sees the commission before paying.
+              </p>
             </div>
-            <SplitBar parts={hero} />
-            <div style={{ marginTop: 14 }}>
-              <Ledger parts={hero} names={{ merchant: "Studio Nine (merchant)", affiliate: "@ada (affiliate)", rebate: "Buyer cashback" }} />
-            </div>
-            <div className="receipt-foot">
-              <span>4 payouts, 1 transaction</span>
-              <span>Aevum testnet</span>
-            </div>
+          </div>
+
+          <div className="for-aevum">
+            <h3>What Cut brings to Aevum</h3>
+            <ul>
+                <li>
+                  <b>Real tUSD8 volume.</b> Every purchase is a stablecoin payment from commerce, not a swap.
+                </li>
+                <li>
+                  <b>Identities for creators and agents.</b> Each affiliate is an ERC-8004 style id on Aevum.
+                </li>
+                <li>
+                  <b>A use for tUSD8's signed transfers.</b> Buyers pay without holding gas.
+                </li>
+            </ul>
           </div>
         </div>
       </section>

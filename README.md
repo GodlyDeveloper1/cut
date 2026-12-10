@@ -8,8 +8,8 @@ Built for Aevum Builder Challenge #1.
 
 - Live app: `<VERCEL URL>`
 - Demo video: `<VIDEO URL>`
-- Cut contract: `<ADDRESS>`
-- CutIdentity (affiliate ids): `<ADDRESS>`
+- Cut contract: [`0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B`](https://explorer-test.qday.info/address/0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B)
+- CutIdentity (affiliate ids): [`0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3`](https://explorer-test.qday.info/address/0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3)
 - tUSD8: `0x456569838f1d43009A91ebA4263147Afd7233483`
 
 ## Why
@@ -119,10 +119,11 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 
 | Step | Transaction |
 |---|---|
-| Deploy CutIdentity | `<hash>` |
-| Deploy Cut | `<hash>` |
-| Create offer | `<hash>` |
-| Register affiliate | `<hash>` |
+| Deploy CutIdentity | [`0xa88535d3…`](https://explorer-test.qday.info/tx/0xa88535d34ddd13a6f2030fd65cc4c8d7a1a04e0aa9067ed9dd78716b24db7db0) |
+| Deploy Cut | [`0x5a0a9fcc…`](https://explorer-test.qday.info/tx/0x5a0a9fccb340e86e49c957a989ce56afafc34ad4241b67538a08da0215f74732) |
+| Create offers #1 to #3 | [`0x92854409…`](https://explorer-test.qday.info/tx/0x928544098e5c75ea252f17ab53e8e868e83923d831bbc7f818b1589a65445de7), [`0x2c068b83…`](https://explorer-test.qday.info/tx/0x2c068b83f43ef38e963c10df2f897e3e23311cf9c21fdf407711ab5e52f6150d), [`0xf933eba2…`](https://explorer-test.qday.info/tx/0xf933eba2bd56491478e5194e225319f632825c7be50c04e3502512dacf794fcc) |
+| Register store identity #1 (merchant) | [`0x034a8372…`](https://explorer-test.qday.info/tx/0x034a8372e16126966205a9983073303f18bfadb9db4cdda3f016a414bed50da7) |
+| Register affiliate #2 | `<hash>` |
 | Referred sale, split in one tx | `<hash>` |
 | Sale with cashback to the buyer | `<hash>` |
 | Gasless sale submitted by someone else | `<hash>` |

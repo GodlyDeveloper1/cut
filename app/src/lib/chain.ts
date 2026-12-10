@@ -41,10 +41,10 @@ export const erc20Abi = [
 // Paste the block printed by /#/deploy here, then rebuild. Until then the app uses what this
 // browser saved during deployment.
 export const DEPLOYED = {
-  cut: "",
-  identity: "",
+  cut: "0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B",
+  identity: "0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3",
   demoOfferId: 1,
-  demoAffiliateId: 0,
+  demoAffiliateId: 2,
 };
 
 export type Addresses = { cut: `0x${string}` | ""; identity: `0x${string}` | ""; demoOfferId: number; demoAffiliateId: number };

@@ -124,7 +124,7 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Create offers #1 to #3 | [`0x92854409…`](https://explorer-test.qday.info/tx/0x928544098e5c75ea252f17ab53e8e868e83923d831bbc7f818b1589a65445de7), [`0x2c068b83…`](https://explorer-test.qday.info/tx/0x2c068b83f43ef38e963c10df2f897e3e23311cf9c21fdf407711ab5e52f6150d), [`0xf933eba2…`](https://explorer-test.qday.info/tx/0xf933eba2bd56491478e5194e225319f632825c7be50c04e3502512dacf794fcc) |
 | Register store identity #1 (merchant) | [`0x034a8372…`](https://explorer-test.qday.info/tx/0x034a8372e16126966205a9983073303f18bfadb9db4cdda3f016a414bed50da7) |
 | Register affiliate #3 (Ada Reviews) | [`0xa10a811a…`](https://explorer-test.qday.info/tx/0xa10a811a5720bf2169d0519bc842b65aa4773ead5bac8eac6d5f702d36624184) |
-| Referred sale, split in one tx | `<hash>` |
+| Referred sale, split in one tx (0.25 in: 0.20 merchant, 0.045 affiliate, 0.005 fee) | [`0xa581cf88…`](https://explorer-test.qday.info/tx/0xa581cf8866c78ed4ee44341cac3d6b7136b70c4d41704883b18fced79b7e8a5f) |
 | Sale with cashback to the buyer | `<hash>` |
 | Gasless sale submitted by someone else | `<hash>` |
 | Self-referral rejected | `<hash or screenshot>` |

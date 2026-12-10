@@ -270,6 +270,7 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Register AI agent #4 "Pathfinder agent" | [`0x69fc8bad…`](https://explorer-test.qday.info/tx/0x69fc8bad725788f4d335f8ed9febad422603973f6ba4a6743efe958b35863f8d?tab=token_transfers) |
 | Agent sets 100% cashback (gives its whole share to the buyer) | [`0xe121cfa0…`](https://explorer-test.qday.info/tx/0xe121cfa03693cdde68325163722bffb0bdae28cb6f8d9a9376528b345f185601?tab=token_transfers) |
 | **Agent sale**: the agent ranked offers, skipped the 40%-commission listing that tried to manipulate it, picked the best fit; the buyer only signed and the agent's wallet submitted (0.25 in: 0.20 merchant, 0.045 back to the buyer, 0.005 fee) | [`0xed16fee2…`](https://explorer-test.qday.info/tx/0xed16fee2846edc3bf7c01a8db5eed569457b8112d5e786117fb5bc56fe2cdff8?tab=token_transfers) |
+| Fee treasury moved off the demo merchant's wallet to its own address [`0xbBe0…92Cb`](https://explorer-test.qday.info/address/0xbBe08f744c9b8DAf2aFEDAea6756b2796B9492Cb), fee unchanged at 10% (`setFee`, owner only). In the sales above the fee went to `0x1665…5bC2` because the same test wallet deployed Cut and ran the demo shop | [`0x90532300…`](https://explorer-test.qday.info/tx/0x905323007886628f04d94659b926e22399122434ae9b99345d742bc5fd9f1476) |
 
 After these, the contract holds 0 tUSD8: every sale has been paid out or refunded. The live list is at https://cut-beige.vercel.app/#/proof.
 

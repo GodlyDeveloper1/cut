@@ -8,7 +8,9 @@ Built for Aevum Builder Challenge #1.
 
 - Live app: https://cut-beige.vercel.app
 - Try a referred sale: https://cut-beige.vercel.app/#/try
-- Demo video: `<VIDEO URL>`
+- Demo video: https://youtu.be/lX8hIIXt548
+- Every sale, read live from the contract: https://cut-beige.vercel.app/#/proof
+- For judges: [JUDGING.md](JUDGING.md) maps each criterion to code, tests and transactions. Threat model: [SECURITY.md](SECURITY.md)
 - Cut contract: [`0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B`](https://explorer-test.qday.info/address/0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B)
 - CutIdentity (affiliate ids): [`0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3`](https://explorer-test.qday.info/address/0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3)
 - tUSD8: `0x456569838f1d43009A91ebA4263147Afd7233483`
@@ -74,7 +76,7 @@ Only `submit` needs a key, and only for gas. It's read from a file, never from t
 ## Repo
 
 ```
-contracts/   Cut.sol, CutIdentity.sol, tests, compile script, verification inputs
+contracts/   Cut.sol, CutIdentity.sol, tests (incl. invariants), compile script, verification inputs
 app/         Vite + React + viem site: landing, offers, checkout, earn, sell, try, agents, docs, deploy
 agent/       the shopping agent and its tests
 ```
@@ -84,7 +86,7 @@ agent/       the shopping agent and its tests
 Node 18 or newer.
 
 ```bash
-# contracts: compile and run the 13 tests on a local EVM
+# contracts: compile and run the 15 tests on a local EVM
 cd contracts && npm install && npm test
 
 # app
@@ -94,7 +96,7 @@ cd ../app && npm install && npm run dev       # http://localhost:5173
 cd ../agent && npm install && npm test
 ```
 
-The contract tests run on an in-process ganache chain with a tUSD8 stand-in that uses the same EIP-712 domain (`tUSD8`, version `2`) and the same EIP-3009 typehash as the real token, so the gasless path is tested the way it runs on Aevum. One test makes 40 random sales and checks that the quote matches what each party received and that no tokens are left in the contract.
+The contract tests run on an in-process ganache chain with a tUSD8 stand-in that uses the same EIP-712 domain (`tUSD8`, version `2`) and the same EIP-3009 typehash as the real token, so the gasless path is tested the way it runs on Aevum. One test makes 40 random sales and checks that the quote matches what each party received. Two more run random sequences of buys, gasless buys, refunds, releases and time jumps, and check after every step that the contract holds exactly the commission it owes and that no tokens are created or lost.
 
 To preview the app against a local chain with demo data:
 

@@ -216,7 +216,7 @@ test("random sales: the quote is exact and no token is created or stuck", async 
   const c = await fresh({ feeBps: 1500 });
   await c.tx(c.cut(c.affiliate).write.setRebate([1n, 3333]));
   let seed = 7;
-  const rnd = (n) => ((seed = (seed * 1103515245 + 12345) % 2 ** 31), seed % n);
+  const rnd = (n) => ((seed = (seed * 1103515245 + 12345) % 2 ** 31), (seed >>> 15) % n);
   for (let i = 0; i < 40; i++) {
     const price = BigInt(1 + rnd(5_000_000_000));
     const bps = rnd(5001);

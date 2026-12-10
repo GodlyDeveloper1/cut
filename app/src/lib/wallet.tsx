@@ -192,7 +192,27 @@ export function WalletProvider({ children }: { children: ReactNode }) {
               <button className="icon-btn" aria-label="Close" onClick={() => setPicker(false)}>×</button>
             </div>
             <p className="muted small">Cut never asks for a seed phrase or private key. You approve every action in your own wallet.</p>
-            {account && <p className="small">Connected: <span className="mono">{account}</span>. Pick your wallet below to choose a different account.</p>}
+            {account && (
+              <div className="note" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
+                <span className="small">
+                  Connected as <span className="mono">{account.slice(0, 6)}…{account.slice(-4)}</span>. Pick your wallet below to switch account.
+                </span>
+                <button
+                  className="btn ghost xs"
+                  onClick={() => {
+                    setAccount(undefined);
+                    setProvider(undefined);
+                    try {
+                      localStorage.removeItem("cut.wallet");
+                    } catch {}
+                    setPicker(false);
+                    toast("ok", "Disconnected.");
+                  }}
+                >
+                  Disconnect
+                </button>
+              </div>
+            )}
             {wallets.length === 0 && (
               <p className="empty">
                 No browser wallet found. Install <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">MetaMask</a> or <a href="https://www.okx.com/web3" target="_blank" rel="noreferrer">OKX Wallet</a>, then reload this page.

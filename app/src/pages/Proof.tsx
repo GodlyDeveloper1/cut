@@ -152,10 +152,18 @@ export default function Proof() {
                           <td><Addr a={s.buyer} /></td>
                           <td>{s.affId ? `#${s.affId}` : <span className="faint">Direct</span>}</td>
                           <td className="r">{usd(s.price)}</td>
-                          <td className="r">{usd(s.price - s.commission)}</td>
-                          <td className="r">{usd(s.commission - s.fee - s.rebate)}</td>
-                          <td className="r">{usd(s.rebate)}</td>
-                          <td className="r">{usd(s.fee)}</td>
+                          {s.state === 3 ? (
+                            <td className="r faint" colSpan={4}>
+                              Refunded: buyer got {usd(s.price)} back, nobody kept anything
+                            </td>
+                          ) : (
+                            <>
+                              <td className="r">{usd(s.price - s.commission)}</td>
+                              <td className="r">{usd(s.commission - s.fee - s.rebate)}</td>
+                              <td className="r">{usd(s.rebate)}</td>
+                              <td className="r">{usd(s.fee)}</td>
+                            </>
+                          )}
                           <td><StateTag s={s.state} /></td>
                           <td>{d.data!.txOf[s.id] ? <Tx h={d.data!.txOf[s.id]} /> : <a className="small" href={addrUrl(cut)} target="_blank" rel="noreferrer">On explorer</a>}</td>
                         </tr>

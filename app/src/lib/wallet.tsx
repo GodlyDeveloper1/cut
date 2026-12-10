@@ -96,6 +96,13 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 
   async function connect(d: Detail) {
     try {
+      // Ask for permissions so the wallet shows its account picker. Without this, MetaMask keeps
+      // returning whichever account was connected first, even after you switch accounts.
+      try {
+        await d.provider.request({ method: "wallet_requestPermissions", params: [{ eth_accounts: {} }] });
+      } catch (e: any) {
+        if (e?.code === 4001) throw e;
+      }
       const a: string[] = await d.provider.request({ method: "eth_requestAccounts" });
       attach(d, a[0] as any);
       setPicker(false);
@@ -185,6 +192,7 @@ export function WalletProvider({ children }: { children: ReactNode }) {
               <button className="icon-btn" aria-label="Close" onClick={() => setPicker(false)}>×</button>
             </div>
             <p className="muted small">Cut never asks for a seed phrase or private key. You approve every action in your own wallet.</p>
+            {account && <p className="small">Connected: <span className="mono">{account}</span>. Pick your wallet below to choose a different account.</p>}
             {wallets.length === 0 && (
               <p className="empty">
                 No browser wallet found. Install <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">MetaMask</a> or <a href="https://www.okx.com/web3" target="_blank" rel="noreferrer">OKX Wallet</a>, then reload this page.
@@ -207,11 +215,11 @@ export function WalletProvider({ children }: { children: ReactNode }) {
 }
 
 export function ConnectButton({ className = "btn dark sm" }: { className?: string }) {
-  const { account, chainOk, openPicker, ensureChain, disconnect, walletName } = useWallet();
+  const { account, chainOk, openPicker, ensureChain, walletName } = useWallet();
   if (!account) return <button className={className} onClick={openPicker}>Connect wallet</button>;
   if (!chainOk) return <button className="btn warn sm" onClick={() => ensureChain().catch(() => {})}>Switch to Aevum</button>;
   return (
-    <button className="btn ghost sm addr" title={`${walletName}. Click to disconnect.`} onClick={disconnect}>
+    <button className="btn ghost sm addr" title={`${walletName}. Click to switch account.`} onClick={openPicker}>
       <span className="live-dot" aria-hidden /> {account.slice(0, 6)}…{account.slice(-4)}
     </button>
   );

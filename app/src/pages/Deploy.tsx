@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { encodeAbiParameters } from "viem";
+import { useEffect, useState } from "react";
+import { encodeAbiParameters, isAddress } from "viem";
 import { Addr, Busy, PageHead, Tx } from "../components/ui";
 import { cutAbi, cutBytecode, getAddresses, identityAbi, identityBytecode, publicClient, saveLocalAddresses, TUSD8 } from "../lib/chain";
 import { encodeMeta, encodeProfile, identitiesOf } from "../lib/cut";
@@ -38,6 +38,40 @@ export default function Deploy() {
   const [log, setLog] = useState<Log[]>([]);
   const [out, setOut] = useState({ cut: cur.cut as string, identity: cur.identity as string, offerId: cur.demoOfferId, affId: cur.demoAffiliateId, ctor: "" });
   const push = (l: Log) => setLog((x) => [...x, l]);
+  const [cfg, setCfg] = useState<{ owner: string; fee: number; treasury: string }>();
+  const [newFee, setNewFee] = useState("");
+  const [newTreasury, setNewTreasury] = useState("");
+
+  async function loadCfg() {
+    const address = (out.cut || getAddresses().cut) as `0x${string}`;
+    if (!address) return;
+    const [owner, f, t] = await Promise.all(
+      (["owner", "feeBps", "treasury"] as const).map((fn) => publicClient.readContract({ address, abi: cutAbi, functionName: fn }) as Promise<any>),
+    );
+    setCfg({ owner, fee: Number(f), treasury: t });
+    setNewFee((x) => x || String(Number(f)));
+  }
+  useEffect(() => {
+    loadCfg().catch(() => {});
+  }, [out.cut]);
+
+  async function changeFee() {
+    const bps = Number(newFee);
+    if (!Number.isInteger(bps) || bps < 0 || bps > 2000) return w.toast("err", "The fee has to be a whole number from 0 to 2000.");
+    if (!isAddress(newTreasury.trim())) return w.toast("err", "That treasury address isn't valid. Paste the full 0x address.");
+    try {
+      setBusy("fee");
+      const { hash } = await w.write({ address: (out.cut || getAddresses().cut) as `0x${string}`, abi: cutAbi, functionName: "setFee", args: [bps, newTreasury.trim()], label: "Change Cut's fee" });
+      push({ label: "Change Cut's fee", hash });
+      await loadCfg();
+      w.toast("ok", "Fee updated. New sales pay the new treasury.");
+    } catch (e) {
+      w.toast("err", errMsg(e));
+    } finally {
+      setBusy("");
+    }
+  }
+  const isOwner = !!cfg && !!w.account && cfg.owner.toLowerCase() === w.account.toLowerCase();
 
   async function deploy() {
     try {
@@ -207,6 +241,38 @@ export default function Deploy() {
                   <pre className="code" style={{ whiteSpace: "pre-wrap", wordBreak: "break-all" }}>{out.ctor}</pre>
                 </>
               )}
+            </div>
+          </div>
+
+          <div className="step">
+            <div className="body">
+              <h3>Change Cut's fee</h3>
+              <p className="muted">
+                Only the contract owner can do this. It changes the fee and where it goes for sales from now on. Sales already made keep their split.
+              </p>
+              {cfg && (
+                <p className="small">
+                  Now: {cfg.fee / 100}% of each commission, paid to <Addr a={cfg.treasury} />. Owner: <Addr a={cfg.owner} />
+                </p>
+              )}
+              <div className="grid g2">
+                <label className="field">
+                  New fee (basis points of the commission)
+                  <input className="input" type="number" min={0} max={2000} value={newFee} onChange={(e) => setNewFee(e.target.value)} />
+                </label>
+                <label className="field">
+                  New treasury
+                  <input className="input mono" value={newTreasury} onChange={(e) => setNewTreasury(e.target.value)} placeholder="0x…" />
+                </label>
+              </div>
+              {!w.account ? (
+                <button className="btn dark" onClick={w.openPicker}>Connect wallet</button>
+              ) : (
+                <button className="btn dark" disabled={!!busy || !isOwner} onClick={changeFee}>
+                  <Busy on={busy === "fee"}>Change the fee</Busy>
+                </button>
+              )}
+              {w.account && cfg && !isOwner && <p className="faint small">Connect the owner's wallet to change this.</p>}
             </div>
           </div>
         </div>

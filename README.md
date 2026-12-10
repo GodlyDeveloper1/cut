@@ -6,7 +6,8 @@ When someone buys through your link, Cut takes the payment and splits it on the 
 
 Built for Aevum Builder Challenge #1.
 
-- Live app: `<VERCEL URL>`
+- Live app: https://cut-beige.vercel.app
+- Try a referred sale: https://cut-beige.vercel.app/#/try
 - Demo video: `<VIDEO URL>`
 - Cut contract: [`0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B`](https://explorer-test.qday.info/address/0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B)
 - CutIdentity (affiliate ids): [`0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3`](https://explorer-test.qday.info/address/0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3)
@@ -61,7 +62,7 @@ Someone can still refer themselves from a second wallet. No affiliate program st
 
 ```bash
 cd agent && npm install
-export CUT=0x... AGENT_ID=3 SITE=https://<your site>
+export CUT=0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B AGENT_ID=3 SITE=https://cut-beige.vercel.app
 node agent.mjs shop "keyboard switches under 20"
 node agent.mjs explain 3
 AGENT_KEY_FILE=~/.cut/agent.key node agent.mjs submit payment.json

@@ -10,6 +10,8 @@ export default function Earn() {
   const w = useWallet();
   const ids = useLoad(() => (w.account && deployed() ? identitiesOf(w.account) : Promise.resolve([])), [w.account, w.refreshKey]);
   const [affId, setAffId] = useState<number>();
+  const [adding, setAdding] = useState(false);
+  useEffect(() => setAdding(false), [ids.data?.length]);
   useEffect(() => {
     if (ids.data?.length && !ids.data.includes(affId!)) setAffId(ids.data[0]);
   }, [ids.data]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -35,16 +37,19 @@ export default function Earn() {
           <Register />
         ) : (
           <>
-            {ids.data.length > 1 && (
-              <div className="tabs" style={{ marginBottom: 20 }}>
+            <div className="spread" style={{ marginBottom: 20 }}>
+              <div className="tabs">
                 {ids.data.map((i) => (
-                  <button key={i} className={i === affId ? "on" : ""} onClick={() => setAffId(i)}>
+                  <button key={i} className={i === affId && !adding ? "on" : ""} onClick={() => (setAffId(i), setAdding(false))}>
                     #{i}
                   </button>
                 ))}
               </div>
-            )}
-            {affId && <Dashboard affId={affId} />}
+              <button className="btn ghost sm" onClick={() => setAdding(!adding)}>
+                {adding ? "Cancel" : "Create another id"}
+              </button>
+            </div>
+            {adding ? <Register /> : affId && <Dashboard affId={affId} />}
           </>
         )}
       </div>

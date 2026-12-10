@@ -2,7 +2,7 @@
 
 This maps each Aevum Builder Challenge #1 criterion to where you can check it. Everything links to code, tests or a transaction.
 
-Start here: the live app at https://cut-beige.vercel.app, its proof page at https://cut-beige.vercel.app/#/proof (every sale read live from the contract), and the demo video at https://youtu.be/lX8hIIXt548.
+Start here: the live app at https://cut-beige.vercel.app, its proof page at https://cut-beige.vercel.app/#/proof (every sale read live from the contract), and the demo video at https://youtu.be/mqE6NQHeMYw.
 
 ## Innovation (20)
 
@@ -45,7 +45,7 @@ See [SECURITY.md](SECURITY.md) for roles, the threat model and known limits. In 
 
 ## Demo (10)
 
-- Video: https://youtu.be/lX8hIIXt548
+- Video: https://youtu.be/mqE6NQHeMYw
 - **Agent acting on testnet**: AI agent #4 picked the best-fit offer over a 40%-commission listing that tried to manipulate it, the buyer only signed, and the agent's own wallet submitted the purchase and returned its whole commission as cashback: [`0xed16fee2…`](https://explorer-test.qday.info/tx/0xed16fee2846edc3bf7c01a8db5eed569457b8112d5e786117fb5bc56fe2cdff8?tab=token_transfers)
 - Live proof: https://cut-beige.vercel.app/#/proof
 - A referred sale split into four transfers in one transaction: [`0xa581cf88…`](https://explorer-test.qday.info/tx/0xa581cf8866c78ed4ee44341cac3d6b7136b70c4d41704883b18fced79b7e8a5f?tab=token_transfers) (0.25 in; 0.20 merchant, 0.045 affiliate, 0.005 fee)

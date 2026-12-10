@@ -8,7 +8,7 @@ Built for Aevum Builder Challenge #1.
 
 - Live app: https://cut-beige.vercel.app
 - Try a referred sale: https://cut-beige.vercel.app/#/try
-- Demo video: https://youtu.be/lX8hIIXt548
+- Demo video: https://youtu.be/mqE6NQHeMYw
 - Every sale, read live from the contract: https://cut-beige.vercel.app/#/proof
 - For judges: [JUDGING.md](JUDGING.md) maps each criterion to code, tests and transactions. Threat model: [SECURITY.md](SECURITY.md)
 - Cut contract: [`0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B`](https://explorer-test.qday.info/address/0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B)

@@ -9,6 +9,7 @@ import Try from "./pages/Try";
 import Agents from "./pages/Agents";
 import Docs from "./pages/Docs";
 import Deploy from "./pages/Deploy";
+import Proof from "./pages/Proof";
 
 function Page({ route }: { route: string }) {
   const offer = /^\/o\/(\d+)/.exec(route);
@@ -28,6 +29,8 @@ function Page({ route }: { route: string }) {
       return <Docs />;
     case "/deploy":
       return <Deploy />;
+    case "/proof":
+      return <Proof />;
     default:
       return <Landing />;
   }

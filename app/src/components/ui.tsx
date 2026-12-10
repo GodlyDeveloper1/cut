@@ -34,6 +34,7 @@ const LINKS = [
   ["/sell", "Sell"],
   ["/agents", "Agents"],
   ["/docs", "Docs"],
+  ["/proof", "Proof"],
 ];
 
 export function Nav({ route }: { route: string }) {
@@ -79,6 +80,7 @@ export function Footer() {
           <span>Cut runs on the QDay Aevum testnet. Test tokens have no value.</span>
         </div>
         <nav>
+          <a href="#/proof">Proof</a>
           <a href="#/docs">Docs</a>
           <a href="#/agents">Agents</a>
           <a href="#/deploy">Deploy</a>

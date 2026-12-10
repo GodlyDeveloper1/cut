@@ -4,7 +4,9 @@ import { DECIMALS, EXPLORER } from "./chain";
 export function usd(v: bigint | number | undefined, dp = 2) {
   if (v === undefined) return "";
   const n = Number(formatUnits(BigInt(v), DECIMALS));
-  return n.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  // small testnet amounts like 0.005 would round away at 2 decimals, so show up to 4 below 1
+  const max = n !== 0 && Math.abs(n) < 1 ? Math.max(dp, 4) : dp;
+  return n.toLocaleString("en-US", { minimumFractionDigits: dp, maximumFractionDigits: max });
 }
 
 export const toUnits = (s: string) => parseUnits((s || "0").trim(), DECIMALS);

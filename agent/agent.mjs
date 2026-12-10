@@ -30,7 +30,10 @@ const chain = defineChain({
 const abi = JSON.parse(fs.readFileSync(new URL("./abi/Cut.json", import.meta.url), "utf8")).abi;
 const client = createPublicClient({ chain, transport: http(RPC_URL) });
 const cut = (functionName, args = []) => client.readContract({ address: CUT, abi, functionName, args });
-const money = (v) => Number(formatUnits(v, 6)).toFixed(2);
+const money = (v) => {
+  const n = Number(formatUnits(v, 6));
+  return n !== 0 && n < 1 ? String(Number(n.toFixed(4))).padEnd(4, "0") : n.toFixed(2);
+};
 
 function die(msg) {
   console.error(msg);

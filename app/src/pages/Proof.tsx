@@ -178,9 +178,9 @@ export default function Proof() {
               <h3 style={{ fontSize: 22, marginBottom: 14 }}>How it's checked</h3>
               <div className="grid g3">
                 <div className="panel flat">
-                  <h3>15 contract tests</h3>
+                  <h3>53 contract tests</h3>
                   <p className="muted small" style={{ marginTop: 8 }}>
-                    Every rule, plus random runs of buys, gasless buys, refunds and releases that check after every step that the contract holds exactly the commission it owes.
+                    Every revert and event, the edge cases, and random runs of buys, gasless buys, refunds and releases that check after every step that the contract holds exactly the commission it owes.
                   </p>
                   <p style={{ marginTop: 12 }}><a href={`${REPO}/tree/main/contracts/test`} target="_blank" rel="noreferrer">Read the tests</a></p>
                 </div>

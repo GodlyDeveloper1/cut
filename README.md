@@ -267,6 +267,9 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Refund 51 s later: buyer gets the full 0.10 back, held commission clawed back | [`0x3f603764…`](https://explorer-test.qday.info/tx/0x3f603764367bc3c5e5d7a84394eb69f19d1e000e0b98dd3cf7fd3bd9806fdc90?tab=token_transfers) |
 | Another sale into the return window | [`0x58e15934…`](https://explorer-test.qday.info/tx/0x58e15934c982805c5e708d2e2f7ead9238209fe6e7ead8c2e640d6ad990aa806?tab=token_transfers) |
 | Release after the window (0.0135 affiliate, 0.0135 cashback, 0.003 fee) | [`0x18a9150f…`](https://explorer-test.qday.info/tx/0x18a9150f26864c0fb93b9100d364dba8478bf56efa303bc065f88ee8d9833522?tab=token_transfers) |
+| Register AI agent #4 "Pathfinder agent" | [`0x69fc8bad…`](https://explorer-test.qday.info/tx/0x69fc8bad725788f4d335f8ed9febad422603973f6ba4a6743efe958b35863f8d?tab=token_transfers) |
+| Agent sets 100% cashback (gives its whole share to the buyer) | [`0xe121cfa0…`](https://explorer-test.qday.info/tx/0xe121cfa03693cdde68325163722bffb0bdae28cb6f8d9a9376528b345f185601?tab=token_transfers) |
+| **Agent sale**: the agent ranked offers, skipped the 40%-commission listing that tried to manipulate it, picked the best fit; the buyer only signed and the agent's wallet submitted (0.25 in: 0.20 merchant, 0.045 back to the buyer, 0.005 fee) | [`0xed16fee2…`](https://explorer-test.qday.info/tx/0xed16fee2846edc3bf7c01a8db5eed569457b8112d5e786117fb5bc56fe2cdff8?tab=token_transfers) |
 
 After these, the contract holds 0 tUSD8: every sale has been paid out or refunded. The live list is at https://cut-beige.vercel.app/#/proof.
 

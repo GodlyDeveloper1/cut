@@ -123,7 +123,7 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Deploy Cut | [`0x5a0a9fcc…`](https://explorer-test.qday.info/tx/0x5a0a9fccb340e86e49c957a989ce56afafc34ad4241b67538a08da0215f74732) |
 | Create offers #1 to #3 | [`0x92854409…`](https://explorer-test.qday.info/tx/0x928544098e5c75ea252f17ab53e8e868e83923d831bbc7f818b1589a65445de7), [`0x2c068b83…`](https://explorer-test.qday.info/tx/0x2c068b83f43ef38e963c10df2f897e3e23311cf9c21fdf407711ab5e52f6150d), [`0xf933eba2…`](https://explorer-test.qday.info/tx/0xf933eba2bd56491478e5194e225319f632825c7be50c04e3502512dacf794fcc) |
 | Register store identity #1 (merchant) | [`0x034a8372…`](https://explorer-test.qday.info/tx/0x034a8372e16126966205a9983073303f18bfadb9db4cdda3f016a414bed50da7) |
-| Register affiliate #2 | `<hash>` |
+| Register affiliate #3 | `<hash>` |
 | Referred sale, split in one tx | `<hash>` |
 | Sale with cashback to the buyer | `<hash>` |
 | Gasless sale submitted by someone else | `<hash>` |

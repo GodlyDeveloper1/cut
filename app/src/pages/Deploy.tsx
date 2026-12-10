@@ -91,6 +91,12 @@ export default function Deploy() {
 
   async function affiliate() {
     try {
+      const cut = (out.cut || getAddresses().cut) as `0x${string}`;
+      const merchant = cut ? ((await publicClient.readContract({ address: cut, abi: cutAbi, functionName: "owner" })) as string) : "";
+      if (merchant && w.account?.toLowerCase() === merchant.toLowerCase()) {
+        w.toast("err", "This is still the merchant account. In MetaMask, connect your second account to this site, check the address at the top right changed, then try again.");
+        return;
+      }
       setBusy("aff");
       const identity = (out.identity || getAddresses().identity) as `0x${string}`;
       const { hash } = await w.write({ address: identity, abi: identityAbi, functionName: "register", args: [encodeProfile({ name: "Ada Reviews", kind: "person" })], label: "Demo affiliate" });

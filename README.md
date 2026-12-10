@@ -135,7 +135,10 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Self-referral rejected | Checkout as affiliate #3 on its own link shows "self-referral" (read from `referralProblem`), see the demo video |
 | Sale with a 2-minute return window (0.03 commission held) | [`0x14b48705…`](https://explorer-test.qday.info/tx/0x14b4870573d9d45233164ea5ef3e288e318b6061d059df51a5832e7fec714e44?tab=token_transfers) |
 | Refund 51 s later: buyer gets the full 0.10 back, held commission clawed back | [`0x3f603764…`](https://explorer-test.qday.info/tx/0x3f603764367bc3c5e5d7a84394eb69f19d1e000e0b98dd3cf7fd3bd9806fdc90?tab=token_transfers) |
-| Release after the window | `<hash>` |
+| Another sale into the return window | [`0x58e15934…`](https://explorer-test.qday.info/tx/0x58e15934c982805c5e708d2e2f7ead9238209fe6e7ead8c2e640d6ad990aa806?tab=token_transfers) |
+| Release after the window (0.0135 affiliate, 0.0135 cashback, 0.003 fee) | [`0x18a9150f…`](https://explorer-test.qday.info/tx/0x18a9150f26864c0fb93b9100d364dba8478bf56efa303bc065f88ee8d9833522?tab=token_transfers) |
+
+After these, the contract holds 0 tUSD8: every sale has been paid out or refunded. The live list is at https://cut-beige.vercel.app/#/proof.
 
 ## Business model
 

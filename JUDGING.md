@@ -45,7 +45,11 @@ See [SECURITY.md](SECURITY.md) for roles, the threat model and known limits. In 
 - Video: https://youtu.be/lX8hIIXt548
 - Live proof: https://cut-beige.vercel.app/#/proof
 - A referred sale split into four transfers in one transaction: [`0xa581cf88…`](https://explorer-test.qday.info/tx/0xa581cf8866c78ed4ee44341cac3d6b7136b70c4d41704883b18fced79b7e8a5f?tab=token_transfers) (0.25 in; 0.20 merchant, 0.045 affiliate, 0.005 fee)
-- The full transaction list is in the [README](README.md#on-chain-proof).
+- Cashback to the buyer: [`0xee28813d…`](https://explorer-test.qday.info/tx/0xee28813d0b8418513b2d89942d4aad72dac69953449720452ec3f010902c96dc?tab=token_transfers)
+- Gasless sale (buyer only signed, merchant paid the gas): [`0x80101c01…`](https://explorer-test.qday.info/tx/0x80101c01ce9255622e862336bb05df5d081e8250804b549e2f593b38eca1db21?tab=token_transfers)
+- Refund with clawback inside the return window: [`0x3f603764…`](https://explorer-test.qday.info/tx/0x3f603764367bc3c5e5d7a84394eb69f19d1e000e0b98dd3cf7fd3bd9806fdc90?tab=token_transfers)
+- Release after the window: [`0x18a9150f…`](https://explorer-test.qday.info/tx/0x18a9150f26864c0fb93b9100d364dba8478bf56efa303bc065f88ee8d9833522?tab=token_transfers)
+- After all of these the contract holds 0 tUSD8. The full list is in the [README](README.md#on-chain-proof).
 
 ## Docs (10)
 

@@ -6,9 +6,12 @@ Start here: the live app at https://cut-beige.vercel.app, its proof page at http
 
 ## Innovation (20)
 
-Most payment entries move money between one payer and one payee: invoices, escrows, spending caps. Cut pays **several parties from one payment**: merchant, affiliate, the buyer's cashback and the protocol fee, all in the sale transaction. Affiliate marketing is a large, real market that still pays creators 30 to 60 days late.
+Cut is, as far as we could find among this challenge's repositories, the only affiliate program. Several entries split one payment between wallets; Cut uses a split too, but the new part is what an affiliate program needs around it:
 
-The agent angle is specific: an AI shopping agent can earn a commission it has to disclose, and hand it back to its user. See [`setRebate`](contracts/src/Cut.sol) and the [agent](agent/agent.mjs).
+- **Attribution to an identity**: each sale records the CutIdentity (ERC-8004 style) that drove it, and commission follows the holder ([`_settle`](contracts/src/Cut.sol)).
+- **Returns**: commission is held for the merchant's return window and clawed back on refund, so affiliates aren't paid for sales that unwind ([`refund`](contracts/src/Cut.sol), [`release`](contracts/src/Cut.sol)).
+- **Abuse limits**: self-referral checks, per-sale and daily caps, bans.
+- **An honest business model for AI agents**: a shopping agent earns a commission that checkout discloses, can return all of it to its user as cashback ([`setRebate`](contracts/src/Cut.sol)), and the reference agent never ranks by commission and ignores listings that try to manipulate it ([agent](agent/agent.mjs), live at https://cut-beige.vercel.app/#/agents).
 
 ## UX (15)
 
@@ -43,6 +46,7 @@ See [SECURITY.md](SECURITY.md) for roles, the threat model and known limits. In 
 ## Demo (10)
 
 - Video: https://youtu.be/lX8hIIXt548
+- Agent acting on testnet: the agent page runs the ranking live; the buyer signs and the agent's own wallet submits the purchase (see the agent sale in the table below)
 - Live proof: https://cut-beige.vercel.app/#/proof
 - A referred sale split into four transfers in one transaction: [`0xa581cf88…`](https://explorer-test.qday.info/tx/0xa581cf8866c78ed4ee44341cac3d6b7136b70c4d41704883b18fced79b7e8a5f?tab=token_transfers) (0.25 in; 0.20 merchant, 0.045 affiliate, 0.005 fee)
 - Cashback to the buyer: [`0xee28813d…`](https://explorer-test.qday.info/tx/0xee28813d0b8418513b2d89942d4aad72dac69953449720452ec3f010902c96dc?tab=token_transfers)

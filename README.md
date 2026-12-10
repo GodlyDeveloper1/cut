@@ -1,8 +1,8 @@
 # Cut
 
-Affiliate commissions that settle in the same transaction as the sale, in tUSD8 on QDay Aevum.
+An affiliate program that runs on-chain: commissions paid the moment a sale happens, held through the merchant's return window, clawed back on refunds, and disclosed to the buyer. For creators and for AI shopping agents, in tUSD8 on QDay Aevum.
 
-When someone buys through your link, Cut takes the payment and splits it on the spot: the merchant's share, your commission, an optional cashback to the buyer, and a small fee. There's no 60-day wait, no $50 payout minimum, and no PayPal account needed. It works the same for people and for AI shopping agents.
+When someone buys through your link, Cut pays the merchant, you, an optional cashback to the buyer, and a small fee in that same transaction. There's no 60-day wait, no $50 payout minimum and no PayPal account. If the merchant offers returns, your commission waits in escrow until the window closes, and a refund takes it back automatically.
 
 Built for Aevum Builder Challenge #1.
 
@@ -21,6 +21,62 @@ Built for Aevum Builder Challenge #1.
 Affiliate marketing runs on trust in the network. Creators wait 30 to 60 days to get paid and lose small balances below the payout threshold. Creators outside the US often can't get paid at all, or lose a chunk to fees. Merchants can't see who actually drove a sale.
 
 AI agents make this worse and more interesting at once. Shopping assistants already recommend products, but there is no clean way for them to get paid for it, and no way for the user to see what the agent earns. Cut fixes both: commission is paid by the contract at the moment of sale, it's public, and the checkout shows it to the buyer.
+
+### What's different about Cut
+
+Several entries in this challenge split one payment between several wallets. Splitting is the easy part. What an affiliate program needs on top of it, and what Cut adds, is:
+
+- **Attribution.** Each sale records which affiliate identity drove it, and commission goes to whoever holds that identity.
+- **Returns.** Commission can be held for the merchant's return window and clawed back on a refund, so affiliates aren't paid for sales that unwind.
+- **Abuse limits.** No buying through your own link, per-sale and daily commission caps, and bans across a merchant's offers.
+- **Disclosure for agents.** Checkout shows what the recommender earns, an AI agent can hand its commission back to its user as cashback, and the reference agent never ranks by commission.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  B[Buyer wallet] -- "pays the price<br/>or signs a gasless payment" --> C[(Cut contract)]
+  R[Agent or any relayer] -- "submits the signed payment,<br/>pays the gas" --> C
+  C -- "price minus commission" --> M[Merchant]
+  C -- "commission minus fee and cashback" --> A[Affiliate or AI agent]
+  C -- "cashback" --> B
+  C -- "fee, 10% of commission" --> T[Cut treasury]
+  C -- "who holds the affiliate id?" --> I[(CutIdentity<br/>ERC-8004 style)]
+  W[Web app and agent] -- "quote and referralProblem<br/>before anyone pays" --> C
+```
+
+All payments are in tUSD8. When an offer has a return window, the commission stays in the Cut contract until the window ends or the merchant refunds.
+
+## Sale lifecycle
+
+```mermaid
+stateDiagram-v2
+  [*] --> Paid: buy, no return window
+  [*] --> Held: buy, offer has a return window
+  Held --> Refunded: merchant refunds inside the window
+  Held --> Paid: anyone releases after the window
+  Paid --> [*]
+  Refunded --> [*]
+```
+
+`Paid` means the affiliate, the buyer's cashback and the fee have been sent. `Refunded` means the buyer got the full price back and nobody kept anything. Both are final.
+
+### Gasless purchase through an agent
+
+```mermaid
+sequenceDiagram
+  participant U as Buyer
+  participant G as Agent, affiliate N
+  participant C as Cut
+  participant T as tUSD8
+  G->>C: read offers and quote(offerId, N)
+  G->>U: pick, with commission and cashback disclosed
+  U->>U: sign ReceiveWithAuthorization<br/>nonce = saleNonce(offer, N, buyer, salt)
+  U->>G: signed payment (no gas)
+  G->>C: buyWithAuthorization(...) and pays gas
+  C->>T: receiveWithAuthorization: buyer to Cut
+  C->>T: merchant, agent, cashback to buyer, fee
+```
 
 ## How a sale splits
 
@@ -73,11 +129,70 @@ AGENT_KEY_FILE=~/.cut/agent.key node agent.mjs submit payment.json
 
 Only `submit` needs a key, and only for gas. It's read from a file, never from the command line.
 
+The same ranking runs in the browser at https://cut-beige.vercel.app/#/agents ("Run the agent on Aevum"). There the buyer signs in their wallet and the agent's own wallet submits the purchase, so nothing needs a key file.
+
+## How Cut uses Aevum
+
+| Aevum piece | How Cut uses it | Where |
+|---|---|---|
+| tUSD8 | The only payment token. Prices, commissions and fees are in tUSD8 (6 decimals). | `Cut.token` |
+| EIP-3009 `receiveWithAuthorization` on tUSD8 | Gasless checkout. The nonce commits to the offer, the affiliate and the buyer, so a relayer can't change who gets paid. Only the Cut contract can receive the payment. | `buyWithAuthorization`, `saleNonce`, `app/src/lib/pay.ts` |
+| Identity (ERC-8004 shaped) | Affiliates, agents and stores are `CutIdentity` NFTs with a registration file. Commission is paid to the holder. | `CutIdentity.sol`, `_affiliateOwner` |
+| Spending limits | Buyers approve or sign the exact price, never more. Merchants cap commission per sale and per affiliate per day. | `buy(maxPrice)`, `maxCommission`, `dailyCap` |
+| Agents | The reference agent ranks offers without using commission, flags prompt injection in listings, and submits signed payments. | `agent/agent.mjs`, `app/src/lib/agent.ts` |
+| Network quirks | Legacy (type 0) transactions only, Shanghai EVM target, receipt polling with retries because confirmations can lag. | `app/src/lib/wallet.tsx`, `contracts/compile.mjs` |
+
+Known constraints: smart accounts and session keys aren't used. Each purchase is authorized by a one-time signature scoped to one offer, one affiliate and one amount, so a long-lived session key isn't needed for checkout. The signature is a plain EOA signature (v, r, s), so ERC-1271 smart accounts can't use gasless checkout yet; they can still `approve` and `buy`.
+
+### API examples
+
+Read the split a sale would have right now (what checkout shows):
+
+```ts
+import { createPublicClient, http } from "viem";
+import cutAbi from "./abi/Cut.json";
+
+const client = createPublicClient({ transport: http("https://rpc-test.qday.info") });
+const CUT = "0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B";
+
+const q = await client.readContract({ address: CUT, abi: cutAbi.abi, functionName: "quote", args: [1n, 3n] });
+// { price: 250000n, toMerchant: 200000n, commission: 50000n, fee: 5000n, rebate: ..., toAffiliate: ..., releaseAt: ... }
+
+const problem = await client.readContract({ address: CUT, abi: cutAbi.abi, functionName: "referralProblem", args: [1n, 3n, buyer] });
+// "" if fine, otherwise "self-referral", "affiliate banned by merchant" or "unknown affiliate"
+```
+
+Buy with an approval (two transactions, legacy type on Aevum):
+
+```ts
+await wallet.writeContract({ address: TUSD8, abi: erc20Abi, functionName: "approve", args: [CUT, q.price], type: "legacy" });
+await wallet.writeContract({ address: CUT, abi: cutAbi.abi, functionName: "buy", args: [1n, 3n, q.price], type: "legacy" });
+```
+
+Gasless: the buyer signs, anyone submits (see `app/src/lib/pay.ts` for the full version):
+
+```ts
+const nonce = await client.readContract({ address: CUT, abi: cutAbi.abi, functionName: "saleNonce", args: [offerId, affId, buyer, salt] });
+const sig = await buyerWallet.signTypedData({
+  domain: { name: "tUSD8", version: "2", chainId: 44005, verifyingContract: TUSD8 },
+  types: { ReceiveWithAuthorization: [
+    { name: "from", type: "address" }, { name: "to", type: "address" }, { name: "value", type: "uint256" },
+    { name: "validAfter", type: "uint256" }, { name: "validBefore", type: "uint256" }, { name: "nonce", type: "bytes32" } ] },
+  primaryType: "ReceiveWithAuthorization",
+  message: { from: buyer, to: CUT, value: price, validAfter: 0n, validBefore, nonce },
+});
+const { v, r, s } = parseSignature(sig);
+await relayerWallet.writeContract({ address: CUT, abi: cutAbi.abi, functionName: "buyWithAuthorization",
+  args: [offerId, affId, buyer, 0n, validBefore, salt, Number(v), r, s], type: "legacy" });
+```
+
+A referral link is just the checkout page plus the affiliate id: `https://cut-beige.vercel.app/#/o/<offerId>?ref=<affiliateId>`.
+
 ## Repo
 
 ```
 contracts/   Cut.sol, CutIdentity.sol, tests (incl. invariants), compile script, verification inputs
-app/         Vite + React + viem site: landing, offers, checkout, earn, sell, try, agents, docs, deploy
+app/         Vite + React + viem site: landing, offers, checkout, earn, sell, try, agents (with a live agent run), proof, docs, deploy
 agent/       the shopping agent and its tests
 ```
 
@@ -97,6 +212,21 @@ cd ../agent && npm install && npm test
 ```
 
 The contract tests run on an in-process ganache chain with a tUSD8 stand-in that uses the same EIP-712 domain (`tUSD8`, version `2`) and the same EIP-3009 typehash as the real token, so the gasless path is tested the way it runs on Aevum. One test makes 40 random sales and checks that the quote matches what each party received. Two more run random sequences of buys, gasless buys, refunds, releases and time jumps, and check after every step that the contract holds exactly the commission it owes and that no tokens are created or lost.
+
+## Environment variables
+
+| Variable | Used by | Default | What it does |
+|---|---|---|---|
+| `VITE_RPC_URL` | app | `https://rpc-test.qday.info` | RPC the site reads from. Point it at a local node to preview with test data. |
+| `CUT` | agent | none, required | Cut contract address |
+| `AGENT_ID` | agent | `0` | The agent's CutIdentity id, used in quotes and checkout links |
+| `RPC_URL` | agent | `https://rpc-test.qday.info` | RPC the agent reads from |
+| `CHAIN_ID` | agent | `44005` | Chain id for signing and submitting |
+| `SITE` | agent | `http://localhost:5173` | Base URL for the checkout links it prints |
+| `AGENT_KEY_FILE` | agent `submit` only | none | Path to a file with the agent's own gas key. Never passed on the command line. |
+| `RPC` | `contracts/scripts/local-seed.mjs` | `http://127.0.0.1:8545` | Local ganache node to seed with demo data |
+
+Contract addresses for the site live in `app/src/lib/chain.ts` (`DEPLOYED`), filled in from the deploy page. There are no secrets in the app.
 
 To preview the app against a local chain with demo data:
 
@@ -139,6 +269,13 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Release after the window (0.0135 affiliate, 0.0135 cashback, 0.003 fee) | [`0x18a9150f…`](https://explorer-test.qday.info/tx/0x18a9150f26864c0fb93b9100d364dba8478bf56efa303bc065f88ee8d9833522?tab=token_transfers) |
 
 After these, the contract holds 0 tUSD8: every sale has been paid out or refunded. The live list is at https://cut-beige.vercel.app/#/proof.
+
+## Roadmap
+
+1. **Now (testnet):** contracts, checkout with disclosure, gasless purchases, return windows, dashboards, live proof page, reference agent.
+2. **Next:** an embeddable checkout button and a hosted link generator so merchants can add Cut to an existing store in minutes; webhooks for sales, releases and refunds; per-affiliate commission tiers; an affiliate reputation score built from release and refund history (ERC-8004 reputation registry when one exists on Aevum).
+3. **Agents:** an MCP server exposing `find_offers`, `quote` and `submit_signed_payment`, so any AI assistant can shop through Cut with the same disclosure rules.
+4. **Mainnet:** external audit, owner key moved to a multisig, multiple stablecoins per offer, and launch alongside QDay mainnet.
 
 ## Business model
 

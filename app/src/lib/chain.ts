@@ -45,6 +45,7 @@ export const DEPLOYED = {
   identity: "0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3",
   demoOfferId: 1,
   demoAffiliateId: 3,
+  demoAgentId: 4,
 };
 
 export type Addresses = { cut: `0x${string}` | ""; identity: `0x${string}` | ""; demoOfferId: number; demoAffiliateId: number };

@@ -1,4 +1,5 @@
 import { PageHead } from "../components/ui";
+import AgentRun from "../components/AgentRun";
 
 const RUN = `$ node agent.mjs shop "keyboard switches under 20"
 
@@ -70,6 +71,7 @@ node agent.mjs submit payment.json`}</pre>
             <pre className="code">{RUN}</pre>
           </div>
         </div>
+        <AgentRun />
       </div>
     </>
   );

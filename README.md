@@ -129,10 +129,12 @@ Aevum notes: transactions are sent as legacy (type 0); contracts are compiled fo
 | Register store identity #1 (merchant) | [`0x034a8372…`](https://explorer-test.qday.info/tx/0x034a8372e16126966205a9983073303f18bfadb9db4cdda3f016a414bed50da7) |
 | Register affiliate #3 (Ada Reviews) | [`0xa10a811a…`](https://explorer-test.qday.info/tx/0xa10a811a5720bf2169d0519bc842b65aa4773ead5bac8eac6d5f702d36624184) |
 | Referred sale, split in one tx (0.25 in: 0.20 merchant, 0.045 affiliate, 0.005 fee) | [`0xa581cf88…`](https://explorer-test.qday.info/tx/0xa581cf8866c78ed4ee44341cac3d6b7136b70c4d41704883b18fced79b7e8a5f) |
-| Sale with cashback to the buyer | `<hash>` |
-| Gasless sale submitted by someone else | `<hash>` |
-| Self-referral rejected | `<hash or screenshot>` |
-| Refund with clawback inside the return window | `<hash>` |
+| Affiliate sets 50% cashback | [`0x041a50e8…`](https://explorer-test.qday.info/tx/0x041a50e82ddb363e1d3eabec3aca9d1ab90810d185a71bdeb0fc62389ac2811a) |
+| Sale with cashback (0.25 in: 0.20 merchant, 0.0225 affiliate, 0.0225 back to buyer, 0.005 fee) | [`0xee28813d…`](https://explorer-test.qday.info/tx/0xee28813d0b8418513b2d89942d4aad72dac69953449720452ec3f010902c96dc?tab=token_transfers) |
+| Gasless sale: buyer only signed, merchant submitted and paid gas (0.30 in: 0.18 merchant, 0.054 affiliate, 0.054 cashback, 0.012 fee) | [`0x80101c01…`](https://explorer-test.qday.info/tx/0x80101c01ce9255622e862336bb05df5d081e8250804b549e2f593b38eca1db21?tab=token_transfers) |
+| Self-referral rejected | Checkout as affiliate #3 on its own link shows "self-referral" (read from `referralProblem`), see the demo video |
+| Sale with a 2-minute return window (0.03 commission held) | [`0x14b48705…`](https://explorer-test.qday.info/tx/0x14b4870573d9d45233164ea5ef3e288e318b6061d059df51a5832e7fec714e44?tab=token_transfers) |
+| Refund 51 s later: buyer gets the full 0.10 back, held commission clawed back | [`0x3f603764…`](https://explorer-test.qday.info/tx/0x3f603764367bc3c5e5d7a84394eb69f19d1e000e0b98dd3cf7fd3bd9806fdc90?tab=token_transfers) |
 | Release after the window | `<hash>` |
 
 ## Business model

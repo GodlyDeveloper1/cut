@@ -12,6 +12,7 @@ Built for Aevum Builder Challenge #1.
 - Cut contract: [`0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B`](https://explorer-test.qday.info/address/0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B)
 - CutIdentity (affiliate ids): [`0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3`](https://explorer-test.qday.info/address/0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3)
 - tUSD8: `0x456569838f1d43009A91ebA4263147Afd7233483`
+- Source of both contracts is verified on the QDay explorer (exact match, solc 0.8.24, Shanghai, via-IR, 200 runs)
 
 ## Why
 

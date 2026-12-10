@@ -26,7 +26,7 @@ Cut is, as far as we could find among this challenge's repositories, the only af
 
 - [`Cut.sol`](contracts/src/Cut.sol): one split routine (`quote`) used by both the checkout and settlement, so what the buyer sees is what happens.
 - Gasless checkout with tUSD8's EIP-3009 `receiveWithAuthorization`, with the nonce bound to the offer and affiliate ([`saleNonce`](contracts/src/Cut.sol)).
-- **15 tests**, including two random-sequence invariant runs: [`contracts/test`](contracts/test). The test token copies tUSD8's EIP-712 domain and typehash, so the gasless path is tested as it runs on Aevum.
+- **53 tests**: every revert path, every event, edge cases (expired or forged signatures, 100% cashback, zero fee, an id moved mid-window, partial releaseMany, terms changed after a sale), plus two random-sequence invariant runs: [`contracts/test`](contracts/test). The test token copies tUSD8's EIP-712 domain and typehash, so the gasless path is tested as it runs on Aevum.
 - Both contracts are **verified on the QDay explorer** (exact match): [Cut](https://explorer-test.qday.info/address/0x79f836aB903809dCC28BEd54C8CB137CeFEDd17B?tab=contract), [CutIdentity](https://explorer-test.qday.info/address/0xb73bd9e9d68cF2738deEB80642dE0680775E4DE3?tab=contract).
 - Aevum specifics: legacy transactions only, Shanghai target, receipt polling with retries.
 

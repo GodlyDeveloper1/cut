@@ -201,7 +201,7 @@ agent/       the shopping agent and its tests
 Node 18 or newer.
 
 ```bash
-# contracts: compile and run the 15 tests on a local EVM
+# contracts: compile and run the 53 tests on a local EVM
 cd contracts && npm install && npm test
 
 # app

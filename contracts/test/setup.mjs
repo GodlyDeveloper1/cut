@@ -113,7 +113,7 @@ export async function reverts(promise, name) {
   try {
     await promise;
   } catch (e) {
-    const msg = String(e?.shortMessage || "") + String(e?.message || "") + JSON.stringify(e?.cause?.data ?? "");
+    const msg = String(e?.shortMessage || "") + String(e?.message || "") + JSON.stringify(e?.cause?.data ?? "", (k, v) => (typeof v === "bigint" ? v.toString() : v));
     if (name && !msg.includes(name)) throw new Error(`expected revert ${name}, got: ${msg.slice(0, 300)}`);
     return;
   }

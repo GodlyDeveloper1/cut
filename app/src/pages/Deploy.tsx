@@ -43,7 +43,7 @@ export default function Deploy() {
   const [newTreasury, setNewTreasury] = useState("");
 
   async function loadCfg() {
-    const address = (out.cut || getAddresses().cut) as `0x${string}`;
+    const address = getAddresses().cut as `0x${string}`;
     if (!address) return;
     const [owner, f, t] = await Promise.all(
       (["owner", "feeBps", "treasury"] as const).map((fn) => publicClient.readContract({ address, abi: cutAbi, functionName: fn }) as Promise<any>),
@@ -53,7 +53,7 @@ export default function Deploy() {
   }
   useEffect(() => {
     loadCfg().catch(() => {});
-  }, [out.cut]);
+  }, []);
 
   async function changeFee() {
     const bps = Number(newFee);
@@ -61,7 +61,7 @@ export default function Deploy() {
     if (!isAddress(newTreasury.trim())) return w.toast("err", "That treasury address isn't valid. Paste the full 0x address.");
     try {
       setBusy("fee");
-      const { hash } = await w.write({ address: (out.cut || getAddresses().cut) as `0x${string}`, abi: cutAbi, functionName: "setFee", args: [bps, newTreasury.trim()], label: "Change Cut's fee" });
+      const { hash } = await w.write({ address: getAddresses().cut as `0x${string}`, abi: cutAbi, functionName: "setFee", args: [bps, newTreasury.trim()], label: "Change Cut's fee" });
       push({ label: "Change Cut's fee", hash });
       await loadCfg();
       w.toast("ok", "Fee updated. New sales pay the new treasury.");
@@ -164,6 +164,11 @@ export default function Deploy() {
             <div className="body">
               <h3>Deploy the contracts</h3>
               <p className="muted">Two deployments: CutIdentity (no constructor arguments), then Cut, pointed at tUSD8 and the identity registry.</p>
+              {cur.cut && (
+                <p className="small" style={{ color: "#a3321c" }}>
+                  Cut is already live at <Addr a={cur.cut} />. Only deploy again if you want a separate copy. To change the fee of the live contract, use the last section on this page.
+                </p>
+              )}
               <div className="grid g2">
                 <label className="field">
                   Cut's fee (basis points of the commission)
@@ -252,6 +257,7 @@ export default function Deploy() {
               </p>
               {cfg && (
                 <p className="small">
+                  Contract: <Addr a={getAddresses().cut} />.{" "}
                   Now: {cfg.fee / 100}% of each commission, paid to <Addr a={cfg.treasury} />. Owner: <Addr a={cfg.owner} />
                 </p>
               )}
